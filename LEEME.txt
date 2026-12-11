@@ -1,28 +1,29 @@
 TIENDA MILEON - COMO SUBIR TUS PRODUCTOS (SOLO TU, LA ADMINISTRADORA)
 
-Las clientas pueden crear su cuenta con el munequito (arriba), ven la campanita con tus novedades y piden por WhatsApp.
-Solo tu entras a un panel escondido para subir mas pijamas, con foto, precio, tallas y descripcion.
-La direccion del panel es la de tu pagina terminada en  /#admin
-Ejemplo: https://tuusuario.github.io/TuTienda/#admin   (guardala en favoritos; no hay boton publico)
+Las clientas NO crean cuenta: eligen pijamas, arman el carrito y lo envian por WhatsApp.
+Tu panel guarda los productos directo en tu GitHub. No necesitas Supabase ni otro servicio.
 
-PASOS UNA SOLA VEZ
-1) Entra a supabase.com, crea tu cuenta y un proyecto nuevo (New project). Guarda la contrasena del proyecto.
-2) SQL Editor: pega TODO lo de base-de-datos.sql y toca Run.
-3) Authentication > Users > Add user > Create new user: pon TU correo y una contrasena. Marca "Auto Confirm User".
-4) Authentication > Sign In / Providers > Email: DEJA ENCENDIDO "Allow new users to sign up" (asi las clientas crean su cuenta)
-   y APAGA "Confirm email" (si no, no les llega el correo de confirmacion).
-5) SQL Editor: ejecuta esta linea con TU correo:
-   insert into public.administradores select id from auth.users where email = 'TU_CORREO';
-6) Project Settings > API (o Data API): copia la "Project URL" y la clave "publishable" (o "anon").
-   NUNCA uses la clave "secret" ni "service_role".
-   Pegalas en config.js entre las comillas.
-7) Sube los archivos a GitHub (reemplazando los anteriores). Espera 1 o 2 minutos.
-8) Abre tu pagina con /#admin, entra con tu correo y contrasena, y sube productos.
+COMO ENTRAR AL PANEL
+Abre tu pagina con  /#admin  al final. Ejemplo: https://miriangh.github.io/TiendaMarthaJamileth/#admin
+(No hay boton publico; guardala en favoritos.)
 
-NOTAS
-- Los productos que subes aparecen primero. Las 12 pijamas de ejemplo escritas en index.html siguen ahi; para quitarlas, borralas de la lista PRODUCTOS en index.html.
-- Los pedidos llegan a tu WhatsApp (numero en index.html, const WHATSAPP).
-- Supabase gratis se pausa tras 7 dias sin actividad; se reactiva desde su panel.
-- Campanita: se mueve cuando subes un producto nuevo o envias un aviso desde tu panel (formulario "Enviar un aviso a las clientas").
-  Solo avisa cuando la clienta abre la pagina; no llega con la app cerrada.
-- Calificaciones: la clienta con cuenta califica en "Calidad". Si ya ejecutaste base-de-datos.sql antes, vuelve a ejecutarlo.
+PASO UNICO: CREAR TU TOKEN DE GITHUB (una sola vez)
+1) En GitHub toca tu foto (arriba a la derecha) > Settings.
+2) Abajo a la izquierda: Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
+3) Nombre: Panel Mileon. Expiration: la mas larga que te deje.
+4) Repository access: "Only select repositories" y elige tu repositorio de la tienda.
+5) Permissions > Repository permissions > Contents: "Read and write".
+6) Generate token y COPIA el token (empieza con github_pat_). No se vuelve a mostrar.
+7) En tu panel (/#admin) pega el token. Se guarda solo en ese navegador.
+
+El token es como una llave de tu repositorio: no se lo des a nadie ni lo pegues en la pagina ni en chats.
+Usalo solo en tu computadora o celular. Con "Cerrar sesion" se borra de ese navegador.
+
+SUBIR UN PRODUCTO
+Panel > llena nombre, precio, tallas, descripcion y foto > Guardar.
+En 1 o 2 minutos aparece en la pagina (arriba de las pijamas de ejemplo).
+
+IMPORTANTE AL SUBIR EL ZIP A GITHUB
+- El ZIP no trae productos.json ni la carpeta fotos/subidas, asi que no borra lo que subiste con el panel.
+- Nunca subas un archivo productos.json a mano.
+- Pedidos: llegan a tu WhatsApp (numero en index.html, const WHATSAPP).

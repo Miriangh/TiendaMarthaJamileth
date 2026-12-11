@@ -1,5 +1,5 @@
 // Cuentas, panel de administradora, notificaciones e instalación
-const CUENTAS_ACTIVAS = true;   // clientas con cuenta (muñequito) y administradora por /#admin
+const CUENTAS_ACTIVAS = false;   // sin cuentas: las clientas piden por carrito y WhatsApp. El panel (/#admin) usa GitHub.
 const db = CUENTAS_ACTIVAS && SUPABASE_URL && SUPABASE_CLAVE && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CLAVE) : null;
 let AVISOS = [], CALIF = {}, usuario = null, esAdmin = false, editando = null, instalador = null;
 const $ = id => document.getElementById(id);
@@ -9,23 +9,21 @@ const titulo = t => `<h1 class="cute centro">${t}</h1>`;
 const sinConfigurar = `<div class="lista"><p>Las cuentas todavía no están activadas. Falta conectar la base de datos (ver LEEME.txt).</p></div>`;
 
 const BASE = PRODUCTOS.slice();   // las pijamas que vienen escritas en index.html
-async function cargarProductos() {
-  if (!db) return;
-  const { data, error } = await db.from("productos").select("*").order("creado", { ascending: false });
-  if (error || !data) return;
-  const subidos = data.map(f => {
-    const tallas = (f.tallas || []).map(limpio);
-    return { id: f.id, categoria: f.categoria, nombre: limpio(f.nombre), precio: limpio(f.precio), descripcion: limpio(f.descripcion),
-      tallas, foto: limpio(f.foto), creado: f.creado, color: f.categoria === "perfumes" ? "#f8a9c4" : "#c9b3f5",
-      detalles: tallas.length ? ["Tallas: " + tallas.join(", ")] : [] };
-  });
-  PRODUCTOS.splice(0, PRODUCTOS.length, ...subidos, ...BASE);   // los que subes tú aparecen primero
-  limpiar(); guardar();
-  const av = await db.from("avisos").select("*").order("creado", { ascending: false }).limit(20);
-  if (!av.error) AVISOS = av.data || [];
-  const ca = await db.from("calificaciones").select("*");
-  if (!ca.error) { CALIF = {}; (ca.data || []).forEach(c => (CALIF[c.producto_id] = CALIF[c.producto_id] || []).push(c)); }
-  campana();
+const aProducto = f => {
+  const tallas = (Array.isArray(f.tallas) ? f.tallas : []).map(limpio);
+  return { id: limpio(f.id), categoria: f.categoria === "perfumes" ? "perfumes" : "pijamas", nombre: limpio(f.nombre), precio: limpio(f.precio),
+    descripcion: limpio(f.descripcion), tallas, foto: /^fotos\/[\w\-\/.]+$/.test(f.foto || "") ? f.foto : "", creado: f.creado,
+    color: f.categoria === "perfumes" ? "#f8a9c4" : "#c9b3f5", detalles: tallas.length ? ["Tallas: " + tallas.join(", ")] : [] };
+};
+async function cargarProductos() {   // lee productos.json (lo que subes con tu panel)
+  try {
+    const r = await fetch("productos.json?v=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    const lista = await r.json();
+    if (!Array.isArray(lista)) return;
+    PRODUCTOS.splice(0, PRODUCTOS.length, ...lista.map(aProducto), ...BASE);   // los que subes tú aparecen primero
+    limpiar(); guardar();
+  } catch (e) {}
 }
 
 // ---------- notificaciones ----------
@@ -92,6 +90,7 @@ function vistaAvisos() {
 const primerNombre = n => String(n || "").trim().split(/\s+/)[0] || "Clienta";
 function estrellas(n) { return "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n)); }
 window.pintarResenas = p => {
+  return;   // sin calificaciones (las clientas no tienen cuenta)
   const caja = document.querySelector(".info"); if (!caja || !db) return;
   const lista = CALIF[p.id] || [], sec = document.createElement("section"); sec.className = "resenas";
   const h = document.createElement("h2"); h.style.fontSize = "20px";
@@ -136,74 +135,107 @@ async function reducir(archivo) {   // achica la foto antes de subirla
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
   return new Promise(ok => c.toBlob(ok, "image/jpeg", 0.85));
 }
-function vistaAdmin() {
-  if (!db) { contenido.innerHTML = titulo("Panel") + sinConfigurar; return; }
-  if (!usuario) {
-    contenido.innerHTML = titulo("Entrar") + `<form class="lista formulario" id="acceso">
-      <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
-      <label>Contraseña<input name="clave" type="password" required autocomplete="current-password"></label>
-      <button class="boton wa">Entrar</button><p id="aviso" role="status"></p></form>`;
+// --- conexión con GitHub: el panel guarda tus productos en tu mismo repositorio ---
+const ghGuardado = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const ghPoner = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+const ghDueno = () => ghGuardado("gh-dueno") || location.hostname.split(".")[0];
+const ghRepo = () => ghGuardado("gh-repo") || location.pathname.split("/")[1] || "";
+async function gh(ruta, metodo, cuerpo) {
+  const r = await fetch(`https://api.github.com/repos/${ghDueno()}/${ghRepo()}/contents/${ruta}`, {
+    method: metodo || "GET", cache: "no-store",
+    headers: { Authorization: "Bearer " + ghGuardado("gh-token"), Accept: "application/vnd.github+json" },
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+  if (r.status === 404 && !metodo) return null;
+  if (r.status === 401) throw new Error("El token no sirve o venció. Cierra sesión y pega uno nuevo.");
+  if (r.status === 403 || r.status === 404) throw new Error("El token no tiene permiso sobre este repositorio (debe tener Contents: Read and write).");
+  if (r.status === 409 || r.status === 422) throw new Error("Hubo un cruce al guardar. Intenta de nuevo.");
+  if (!r.ok) throw new Error("GitHub respondió " + r.status);
+  return r.json();
+}
+const aBase64 = texto => btoa(String.fromCharCode(...new TextEncoder().encode(texto)));
+const deBase64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const blobABase64 = blob => new Promise(ok => { const l = new FileReader(); l.onload = () => ok(String(l.result).split(",")[1]); l.readAsDataURL(blob); });
+async function ghLeerLista() {
+  const a = await gh("productos.json");
+  return a ? { lista: JSON.parse(deBase64(a.content)), sha: a.sha } : { lista: [], sha: undefined };
+}
+async function ghGuardarLista(lista, sha, mensaje) {
+  await gh("productos.json", "PUT", { message: mensaje, content: aBase64(JSON.stringify(lista, null, 1)), sha });
+}
+
+async function vistaAdmin() {
+  if (!ghGuardado("gh-token")) {
+    contenido.innerHTML = titulo("Panel") + `<form class="lista formulario" id="acceso">
+      <p>Conecta tu GitHub una sola vez. El token se guarda solo en este navegador.</p>
+      <label>Usuario de GitHub<input name="dueno" required value=""></label>
+      <label>Nombre del repositorio<input name="repo" required value=""></label>
+      <label>Token de GitHub<input name="token" type="password" required autocomplete="off"></label>
+      <button class="boton wa">Conectar</button><p id="aviso" role="status"></p></form>`;
+    const f0 = $("acceso").elements; f0.dueno.value = ghDueno(); f0.repo.value = ghRepo();
     $("acceso").onsubmit = async e => {
       e.preventDefault(); const f = e.target.elements;
-      const { error } = await db.auth.signInWithPassword({ email: f.correo.value, password: f.clave.value });
-      if (error && $("aviso")) $("aviso").textContent = "Correo o contraseña incorrectos.";
+      ghPoner("gh-dueno", f.dueno.value.trim()); ghPoner("gh-repo", f.repo.value.trim()); ghPoner("gh-token", f.token.value.trim());
+      try { await ghLeerLista(); vistaAdmin(); }
+      catch (err) { ghPoner("gh-token", ""); $("aviso").textContent = err.message; }
     };
     return;
   }
-  if (!esAdmin) { contenido.innerHTML = titulo("Panel") + '<div class="lista"><p>Solo la administradora puede entrar aquí.</p><button class="boton" id="salir">Cerrar sesión</button></div>'; $("salir").onclick = () => db.auth.signOut(); return; }
-  const p = PRODUCTOS.find(x => x.id === editando);
+  contenido.innerHTML = titulo("Panel") + '<div class="lista"><p>Cargando...</p></div>';
+  let estado;
+  try { estado = await ghLeerLista(); }
+  catch (err) { contenido.innerHTML = titulo("Panel") + `<div class="lista"><p></p><button class="boton" id="salir">Cerrar sesión</button></div>`; contenido.querySelector("p").textContent = err.message; $("salir").onclick = () => { ghPoner("gh-token", ""); vistaAdmin(); }; return; }
+  const p = estado.lista.find(x => x.id === editando);
   contenido.innerHTML = titulo(p ? "Editar producto" : "Nuevo producto") + `<form class="lista formulario" id="producto">
     <label>Categoría<select name="categoria"><option value="pijamas">Pijamas</option><option value="perfumes">Perfumes</option></select></label>
-    <label>Nombre<input name="nombre" required></label>
-    <label>Precio (ejemplo: 12.50)<input name="precio" inputmode="decimal"></label>
+    <label>Nombre<input name="nombre" required maxlength="80"></label>
+    <label>Precio (ejemplo: 5.50)<input name="precio" inputmode="decimal"></label>
     <fieldset><legend>Tallas (pijamas)</legend>${TALLAS.map(t => `<label class="chk"><input type="checkbox" name="talla" value="${t}"> ${t}</label>`).join("")}</fieldset>
-    <label>Descripción<textarea name="descripcion" rows="4"></textarea></label>
-    <label>Foto<input name="foto" type="file" accept="image/*"></label>
-    <button class="boton">Guardar</button><p id="aviso" role="status"></p></form>
-    <div class="lista"><button class="boton" id="salir">Cerrar sesión</button></div>
-    <div class="lista">${PRODUCTOS.filter(x => x.creado).map(x => `<div class="fila"><span>${x.nombre}</span><span><button class="boton" data-editar="${x.id}">Editar</button> <button class="boton" data-borrar="${x.id}">Borrar</button></span></div>`).join("") || "<p>Aún no has subido productos.</p>"}</div>`;
-  $("salir").onclick = () => db.auth.signOut();
-  contenido.insertAdjacentHTML("beforeend", `<form class="lista formulario" id="aviso-form"><h2 style="font-size:20px">Enviar un aviso a las clientas</h2>
-    <p>Les aparecerá en la campanita. Los productos nuevos avisan solos.</p>
-    <label>Título<input name="titulo" required maxlength="80" placeholder="Ej: Llegó el nuevo catálogo"></label>
-    <label>Mensaje<textarea name="mensaje" rows="3" maxlength="300"></textarea></label>
-    <button class="boton">Enviar aviso</button><p id="aviso-estado" role="status"></p></form>`);
-  $("aviso-form").onsubmit = async e => {
-    e.preventDefault(); const g = e.target.elements;
-    const { error } = await db.from("avisos").insert({ titulo: g.titulo.value, mensaje: g.mensaje.value });
-    $("aviso-estado").textContent = error ? "No se pudo enviar: " + error.message : "¡Aviso enviado! ♡";
-    if (!error) { e.target.reset(); cargarProductos(); }
-  };
+    <label>Descripción<textarea name="descripcion" rows="4" maxlength="600"></textarea></label>
+    <label>Foto${p ? " (déjala vacía para conservar la actual)" : ""}<input name="foto" type="file" accept="image/*"></label>
+    <button class="boton">${p ? "Guardar cambios" : "Guardar"}</button> ${p ? '<button type="button" class="boton" id="cancelar">Cancelar</button>' : ""}<p id="aviso" role="status"></p></form>
+    <div class="lista"><h2 style="font-size:20px">Lo que has subido</h2><div id="subidos"></div>
+    <p>Después de guardar, la página tarda 1 o 2 minutos en mostrar el cambio.</p><button class="boton" id="salir">Cerrar sesión</button></div>`;
+  const caja = $("subidos");
+  if (!estado.lista.length) caja.textContent = "Todavía no has subido productos.";
+  estado.lista.forEach(x => {
+    const fila = document.createElement("div"); fila.className = "fila";
+    const n = document.createElement("span"); n.textContent = x.nombre;
+    const bs = document.createElement("span");
+    const e = document.createElement("button"); e.className = "boton"; e.textContent = "Editar"; e.onclick = () => { editando = x.id; vistaAdmin(); window.scrollTo(0, 0); };
+    const b = document.createElement("button"); b.className = "boton"; b.textContent = "Borrar";
+    b.onclick = async () => {
+      if (!confirm("¿Borrar este producto?")) return;
+      try { const act = await ghLeerLista(); await ghGuardarLista(act.lista.filter(y => y.id !== x.id), act.sha, "Borrar " + x.nombre); editando = null; vistaAdmin(); }
+      catch (err) { alert("No se pudo borrar: " + err.message); }
+    };
+    bs.append(e, " ", b); fila.append(n, bs); caja.append(fila);
+  });
+  $("salir").onclick = () => { ghPoner("gh-token", ""); editando = null; vistaAdmin(); };
   const form = $("producto"), f = form.elements;
+  if ($("cancelar")) $("cancelar").onclick = () => { editando = null; vistaAdmin(); };
   if (p) {
-    f.categoria.value = p.categoria; f.nombre.value = p.nombre; f.precio.value = p.precio; f.descripcion.value = p.descripcion;
-    form.querySelectorAll("[name=talla]").forEach(c => c.checked = p.tallas.includes(c.value));
+    f.categoria.value = p.categoria; f.nombre.value = p.nombre; f.precio.value = p.precio || ""; f.descripcion.value = p.descripcion || "";
+    form.querySelectorAll("[name=talla]").forEach(c => c.checked = (p.tallas || []).includes(c.value));
   }
-  form.onsubmit = async e => {
-    e.preventDefault();
+  form.onsubmit = async ev => {
+    ev.preventDefault();
     const boton = form.querySelector("button"), aviso = $("aviso");
     boton.disabled = true; aviso.textContent = "Guardando...";
-    const fila = { categoria: f.categoria.value, nombre: f.nombre.value, precio: f.precio.value.trim(), descripcion: f.descripcion.value,
-      tallas: [...form.querySelectorAll("[name=talla]:checked")].map(c => c.value) };
     try {
+      const id = p ? p.id : "p" + Date.now();
+      const fila = { id, categoria: f.categoria.value, nombre: f.nombre.value.trim(), precio: f.precio.value.trim(), descripcion: f.descripcion.value.trim(),
+        tallas: [...form.querySelectorAll("[name=talla]:checked")].map(c => c.value), foto: p ? p.foto : "", creado: p ? p.creado : new Date().toISOString() };
       if (f.foto.files[0]) {
-        const ruta = Date.now() + ".jpg";
-        const { error } = await db.storage.from("fotos").upload(ruta, await reducir(f.foto.files[0]), { contentType: "image/jpeg" });
-        if (error) throw error;
-        fila.foto = db.storage.from("fotos").getPublicUrl(ruta).data.publicUrl;
+        const ruta = "fotos/subidas/" + id + "-" + Date.now() + ".jpg";
+        await gh(ruta, "PUT", { message: "Foto de " + fila.nombre, content: await blobABase64(await reducir(f.foto.files[0])) });
+        fila.foto = ruta;
       }
-      const { error } = await (p ? db.from("productos").update(fila).eq("id", p.id) : db.from("productos").insert(fila));
-      if (error) throw error;
-      editando = null; await cargarProductos(); vistaAdmin(); $("aviso").textContent = "¡Guardado! ♡";
+      const act = await ghLeerLista();
+      const lista = p ? act.lista.map(y => y.id === id ? fila : y) : [fila, ...act.lista];
+      await ghGuardarLista(lista, act.sha, (p ? "Editar " : "Nuevo producto: ") + fila.nombre);
+      editando = null; await vistaAdmin(); $("aviso").textContent = "¡Guardado! En 1 o 2 minutos se ve en la página. ♡";
     } catch (err) { aviso.textContent = "No se pudo guardar: " + err.message; boton.disabled = false; }
   };
-  contenido.querySelectorAll("[data-editar]").forEach(b => b.onclick = () => { editando = b.dataset.editar; vistaAdmin(); window.scrollTo(0, 0); });
-  contenido.querySelectorAll("[data-borrar]").forEach(b => b.onclick = async () => {
-    if (!confirm("¿Borrar este producto?")) return;
-    const { error } = await db.from("productos").delete().eq("id", b.dataset.borrar);
-    if (error) alert("No se pudo borrar: " + error.message);
-    editando = null; await cargarProductos(); vistaAdmin();
-  });
 }
 
 function vistaDevolucion() {
@@ -221,7 +253,8 @@ function vistaDevolucion() {
       "Teléfono: " + f.telefono.value, "Producto: " + f.producto.value, "Defecto o daño: " + f.dano.value, "", "Te enviaré las fotos del defecto por aquí."].join("\n"));
   };
 }
-window.VISTAS = { cuenta: vistaCuenta, avisos: vistaAvisos, calificar: vistaCalificar, admin: vistaAdmin, devoluciones: vistaDevolucion };
+const aInicio = () => { location.hash = "inicio"; };
+window.VISTAS = { cuenta: aInicio, avisos: aInicio, calificar: aInicio, admin: vistaAdmin, devoluciones: vistaDevolucion };
 
 // ---------- instalar como aplicación ----------
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instalador = e; $("instalar").hidden = false; });
@@ -236,7 +269,7 @@ async function sesion(s) {
   campana(); mostrar();
 }
 (async () => {
-  if (!db) { mostrar(); return; }
+  if (!db) { await cargarProductos(); mostrar(); return; }
   await cargarProductos();
   await sesion((await db.auth.getSession()).data.session);
   db.auth.onAuthStateChange((evento, s) => { if (evento === "SIGNED_IN" && s.user.id !== usuario?.id || evento === "SIGNED_OUT") setTimeout(() => sesion(s)); });
