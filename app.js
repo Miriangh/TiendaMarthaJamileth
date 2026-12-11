@@ -1,5 +1,6 @@
 // Cuentas, panel de administradora, notificaciones e instalación
-const db = SUPABASE_URL && SUPABASE_CLAVE && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CLAVE) : null;
+const CUENTAS_ACTIVAS = true;   // clientas con cuenta (muñequito) y administradora por /#admin
+const db = CUENTAS_ACTIVAS && SUPABASE_URL && SUPABASE_CLAVE && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CLAVE) : null;
 let AVISOS = [], CALIF = {}, usuario = null, esAdmin = false, editando = null, instalador = null;
 const $ = id => document.getElementById(id);
 const limpio = t => String(t || "").replace(/[<>]/g, "").replace(/"/g, "'");
@@ -7,18 +8,19 @@ const TALLAS = ["S", "M"];   // para ofrecer más tallas, añádelas aquí: ["S"
 const titulo = t => `<h1 class="cute centro">${t}</h1>`;
 const sinConfigurar = `<div class="lista"><p>Las cuentas todavía no están activadas. Falta conectar la base de datos (ver LEEME.txt).</p></div>`;
 
+const BASE = PRODUCTOS.slice();   // las pijamas que vienen escritas en index.html
 async function cargarProductos() {
   if (!db) return;
   const { data, error } = await db.from("productos").select("*").order("creado", { ascending: false });
-  if (!error && data.length) {   // sin productos subidos, se quedan los de ejemplo
-    PRODUCTOS.splice(0, PRODUCTOS.length, ...data.map(f => {
-      const tallas = (f.tallas || []).map(limpio);
-      return { id: f.id, categoria: f.categoria, nombre: limpio(f.nombre), precio: limpio(f.precio), descripcion: limpio(f.descripcion),
-        tallas, foto: limpio(f.foto), creado: f.creado, color: f.categoria === "perfumes" ? "#f8a9c4" : "#c9b3f5",
-        detalles: tallas.length ? ["Tallas: " + tallas.join(", ")] : [] };
-    }));
-    limpiar(); guardar();
-  }
+  if (error || !data) return;
+  const subidos = data.map(f => {
+    const tallas = (f.tallas || []).map(limpio);
+    return { id: f.id, categoria: f.categoria, nombre: limpio(f.nombre), precio: limpio(f.precio), descripcion: limpio(f.descripcion),
+      tallas, foto: limpio(f.foto), creado: f.creado, color: f.categoria === "perfumes" ? "#f8a9c4" : "#c9b3f5",
+      detalles: tallas.length ? ["Tallas: " + tallas.join(", ")] : [] };
+  });
+  PRODUCTOS.splice(0, PRODUCTOS.length, ...subidos, ...BASE);   // los que subes tú aparecen primero
+  limpiar(); guardar();
   const av = await db.from("avisos").select("*").order("creado", { ascending: false }).limit(20);
   if (!av.error) AVISOS = av.data || [];
   const ca = await db.from("calificaciones").select("*");
@@ -36,6 +38,7 @@ function nuevos() {
           ...AVISOS.filter(a => new Date(a.creado) > new Date(visto))];
 }
 function campana() {
+  if (!$("campana")) return;
   $("campana").hidden = !usuario;
   const n = nuevos().length;
   $("globo").hidden = !n;
@@ -134,7 +137,20 @@ async function reducir(archivo) {   // achica la foto antes de subirla
   return new Promise(ok => c.toBlob(ok, "image/jpeg", 0.85));
 }
 function vistaAdmin() {
-  if (!esAdmin) { contenido.innerHTML = titulo("Panel") + '<div class="lista"><p>Solo la administradora puede entrar aquí.</p></div>'; return; }
+  if (!db) { contenido.innerHTML = titulo("Panel") + sinConfigurar; return; }
+  if (!usuario) {
+    contenido.innerHTML = titulo("Entrar") + `<form class="lista formulario" id="acceso">
+      <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+      <label>Contraseña<input name="clave" type="password" required autocomplete="current-password"></label>
+      <button class="boton wa">Entrar</button><p id="aviso" role="status"></p></form>`;
+    $("acceso").onsubmit = async e => {
+      e.preventDefault(); const f = e.target.elements;
+      const { error } = await db.auth.signInWithPassword({ email: f.correo.value, password: f.clave.value });
+      if (error && $("aviso")) $("aviso").textContent = "Correo o contraseña incorrectos.";
+    };
+    return;
+  }
+  if (!esAdmin) { contenido.innerHTML = titulo("Panel") + '<div class="lista"><p>Solo la administradora puede entrar aquí.</p><button class="boton" id="salir">Cerrar sesión</button></div>'; $("salir").onclick = () => db.auth.signOut(); return; }
   const p = PRODUCTOS.find(x => x.id === editando);
   contenido.innerHTML = titulo(p ? "Editar producto" : "Nuevo producto") + `<form class="lista formulario" id="producto">
     <label>Categoría<select name="categoria"><option value="pijamas">Pijamas</option><option value="perfumes">Perfumes</option></select></label>
@@ -144,7 +160,20 @@ function vistaAdmin() {
     <label>Descripción<textarea name="descripcion" rows="4"></textarea></label>
     <label>Foto<input name="foto" type="file" accept="image/*"></label>
     <button class="boton">Guardar</button><p id="aviso" role="status"></p></form>
-    <div class="lista">${PRODUCTOS.map(x => `<div class="fila"><span>${x.nombre}</span><span><button class="boton" data-editar="${x.id}">Editar</button> <button class="boton" data-borrar="${x.id}">Borrar</button></span></div>`).join("") || "<p>Aún no has subido productos.</p>"}</div>`;
+    <div class="lista"><button class="boton" id="salir">Cerrar sesión</button></div>
+    <div class="lista">${PRODUCTOS.filter(x => x.creado).map(x => `<div class="fila"><span>${x.nombre}</span><span><button class="boton" data-editar="${x.id}">Editar</button> <button class="boton" data-borrar="${x.id}">Borrar</button></span></div>`).join("") || "<p>Aún no has subido productos.</p>"}</div>`;
+  $("salir").onclick = () => db.auth.signOut();
+  contenido.insertAdjacentHTML("beforeend", `<form class="lista formulario" id="aviso-form"><h2 style="font-size:20px">Enviar un aviso a las clientas</h2>
+    <p>Les aparecerá en la campanita. Los productos nuevos avisan solos.</p>
+    <label>Título<input name="titulo" required maxlength="80" placeholder="Ej: Llegó el nuevo catálogo"></label>
+    <label>Mensaje<textarea name="mensaje" rows="3" maxlength="300"></textarea></label>
+    <button class="boton">Enviar aviso</button><p id="aviso-estado" role="status"></p></form>`);
+  $("aviso-form").onsubmit = async e => {
+    e.preventDefault(); const g = e.target.elements;
+    const { error } = await db.from("avisos").insert({ titulo: g.titulo.value, mensaje: g.mensaje.value });
+    $("aviso-estado").textContent = error ? "No se pudo enviar: " + error.message : "¡Aviso enviado! ♡";
+    if (!error) { e.target.reset(); cargarProductos(); }
+  };
   const form = $("producto"), f = form.elements;
   if (p) {
     f.categoria.value = p.categoria; f.nombre.value = p.nombre; f.precio.value = p.precio; f.descripcion.value = p.descripcion;
@@ -167,17 +196,6 @@ function vistaAdmin() {
       if (error) throw error;
       editando = null; await cargarProductos(); vistaAdmin(); $("aviso").textContent = "¡Guardado! ♡";
     } catch (err) { aviso.textContent = "No se pudo guardar: " + err.message; boton.disabled = false; }
-  };
-  contenido.insertAdjacentHTML("beforeend", `<form class="lista formulario" id="aviso-form"><h2 style="font-size:20px">Enviar un aviso a las clientas</h2>
-    <p>Les aparecerá en la campanita. Los productos nuevos avisan solos.</p>
-    <label>Título<input name="titulo" required maxlength="80" placeholder="Ej: Llegó el nuevo catálogo"></label>
-    <label>Mensaje<textarea name="mensaje" rows="3" maxlength="300"></textarea></label>
-    <button class="boton">Enviar aviso</button><p id="aviso-estado" role="status"></p></form>`);
-  $("aviso-form").onsubmit = async e => {
-    e.preventDefault(); const f = e.target.elements;
-    const { error } = await db.from("avisos").insert({ titulo: f.titulo.value, mensaje: f.mensaje.value });
-    $("aviso-estado").textContent = error ? "No se pudo enviar: " + error.message : "¡Aviso enviado! ♡";
-    if (!error) { e.target.reset(); cargarProductos(); }
   };
   contenido.querySelectorAll("[data-editar]").forEach(b => b.onclick = () => { editando = b.dataset.editar; vistaAdmin(); window.scrollTo(0, 0); });
   contenido.querySelectorAll("[data-borrar]").forEach(b => b.onclick = async () => {

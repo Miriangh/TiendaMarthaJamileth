@@ -1,36 +1,28 @@
-PASOS PARA PONER TU TIENDA EN INTERNET
+TIENDA MILEON - COMO SUBIR TUS PRODUCTOS (SOLO TU, LA ADMINISTRADORA)
 
-A) BASE DE DATOS (cuentas y productos)
-1. Crea una cuenta en https://supabase.com y un proyecto nuevo.
-2. Menú SQL Editor: pega todo "base-de-datos.sql" y pulsa Run.
-3. En Authentication, en las opciones del acceso por Email, desactiva "Confirm email".
-   (El correo gratuito de Supabase no envía mensajes a tus clientas.)
-4. Copia la URL del proyecto y la clave pública (publishable / anon) y pégalas en config.js.
-   NUNCA pongas la clave secret / service_role.
+Las clientas pueden crear su cuenta con el munequito (arriba), ven la campanita con tus novedades y piden por WhatsApp.
+Solo tu entras a un panel escondido para subir mas pijamas, con foto, precio, tallas y descripcion.
+La direccion del panel es la de tu pagina terminada en  /#admin
+Ejemplo: https://tuusuario.github.io/TuTienda/#admin   (guardala en favoritos; no hay boton publico)
 
-B) NÚMERO DE WHATSAPP
-En index.html busca: const WHATSAPP = "";  y escribe tu número entre las comillas.
-
-C) GITHUB
-1. Crea un repositorio público y sube TODOS los archivos de esta carpeta (no el ZIP).
-2. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-3. Espera unos minutos y abre el enlace que aparece.
-
-D) TU CUENTA DE ADMINISTRADORA
-1. En tu página toca el muñequito y crea tu cuenta.
-2. En SQL Editor ejecuta (con tu correo):
+PASOS UNA SOLA VEZ
+1) Entra a supabase.com, crea tu cuenta y un proyecto nuevo (New project). Guarda la contrasena del proyecto.
+2) SQL Editor: pega TODO lo de base-de-datos.sql y toca Run.
+3) Authentication > Users > Add user > Create new user: pon TU correo y una contrasena. Marca "Auto Confirm User".
+4) Authentication > Sign In / Providers > Email: DEJA ENCENDIDO "Allow new users to sign up" (asi las clientas crean su cuenta)
+   y APAGA "Confirm email" (si no, no les llega el correo de confirmacion).
+5) SQL Editor: ejecuta esta linea con TU correo:
    insert into public.administradores select id from auth.users where email = 'TU_CORREO';
-3. Vuelve a cargar la página: en el muñequito saldrá "Panel de administradora".
+6) Project Settings > API (o Data API): copia la "Project URL" y la clave "publishable" (o "anon").
+   NUNCA uses la clave "secret" ni "service_role".
+   Pegalas en config.js entre las comillas.
+7) Sube los archivos a GitHub (reemplazando los anteriores). Espera 1 o 2 minutos.
+8) Abre tu pagina con /#admin, entra con tu correo y contrasena, y sube productos.
 
-E) INSTALAR EN EL CELULAR
-Android (Chrome): botón "Instalar app", o menú de 3 puntos > Instalar app / Añadir a pantalla de inicio.
-iPhone (Safari): botón Compartir > Añadir a pantalla de inicio.
-
-NOTA: en el plan gratuito, Supabase pausa el proyecto tras 7 días con muy poca actividad.
-Se reactiva desde su panel con "Resume project".
-
-NOVEDADES: CAMPANITA Y CALIFICACIONES
-- Si ya habias ejecutado base-de-datos.sql antes, vuelve a ejecutarlo en Supabase (SQL Editor) o pega solo la parte de AVISOS y CALIFICACIONES. Sin eso, la campanita y las calificaciones no funcionan.
-- Como administradora: en tu Panel hay un formulario "Enviar un aviso a las clientas" (para nuevo catalogo u otras noticias). Los productos nuevos avisan solos.
-- La campanita se mueve solo cuando hay algo nuevo. Los avisos se ven cuando la clienta abre la pagina; no llegan con la app cerrada.
-- Las clientas califican en "Calidad" (necesitan cuenta). Cada clienta califica una vez por producto.
+NOTAS
+- Los productos que subes aparecen primero. Las 12 pijamas de ejemplo escritas en index.html siguen ahi; para quitarlas, borralas de la lista PRODUCTOS en index.html.
+- Los pedidos llegan a tu WhatsApp (numero en index.html, const WHATSAPP).
+- Supabase gratis se pausa tras 7 dias sin actividad; se reactiva desde su panel.
+- Campanita: se mueve cuando subes un producto nuevo o envias un aviso desde tu panel (formulario "Enviar un aviso a las clientas").
+  Solo avisa cuando la clienta abre la pagina; no llega con la app cerrada.
+- Calificaciones: la clienta con cuenta califica en "Calidad". Si ya ejecutaste base-de-datos.sql antes, vuelve a ejecutarlo.
