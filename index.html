@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f8a9c4">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mileón | Perfumes y Pijamas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+/* Estilos de la tienda */
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff5f8}body::before{content:"";position:fixed;inset:0;z-index:-1;background:#fff5f8 url(fotos/fondo.jpg) center top/cover no-repeat}
+a{color:inherit;text-decoration:none}
+a:hover{color:#b03a6e}
+button{font-family:inherit;cursor:pointer}
+.e1{font-family: 'DM Sans', sans-serif; color: #2a1e22; background: transparent}
+.e2{background: #f8a9c4; color: #4a2340; font-size: 13px; padding: 10px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px}
+.e3{background: #ffffff; padding: 18px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px}
+.e4{display: flex; flex-direction: column; align-items: center}
+.e5{font-family: 'Cherry Bomb One', cursive; font-size: 34px; color: #f78fb3; -webkit-text-stroke: 5px #6b2d5c; paint-order: stroke fill}
+.e6{font-size: 11px; letter-spacing: 6px}
+.e7{display: flex; flex-wrap: wrap; gap: 28px; font-size: 13px; font-weight: 500}
+.e8{color: #b03a6e; border-bottom: 2px solid #f48fb1; padding: 12px 0}
+.e9{padding: 12px 0}
+.e10{display: flex; gap: 6px}
+.e11{width: 44px; height: 44px; border: 0; background: transparent; color: #2a1e22}
+.e12{background: #fcdbe7; padding: 40px 5% 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px}
+.e13{flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px}
+.e14{font-size: 14px; font-weight: 500}
+.e15{margin: 0; font-family: 'Cherry Bomb One', cursive; font-weight: 400; font-size: 56px; line-height: 1.2; color: #f78fb3; -webkit-text-stroke: 8px #6b2d5c; paint-order: stroke fill}
+.e16{margin: 0; font-size: 17px; line-height: 1.6}
+.e17{background: #f8a9c4; color: #4a2340; padding: 15px 30px; border-radius: 4px; font-size: 13px; font-weight: 700}
+.e18{flex: 1 1 420px}
+.e19{width: 100%; display: block}
+.e20{margin: -40px 5% 0; position: relative; background: #ffffff; border-radius: 8px; box-shadow: 0 4px 18px rgba(90,42,61,0.1); padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; font-size: 13px}
+.e21{padding: 48px 5%; display: flex; flex-direction: column; gap: 32px}
+.e22{margin: 0; text-align: center; font-family: 'Cherry Bomb One', cursive; font-size: 34px; font-weight: 400; color: #f78fb3; -webkit-text-stroke: 5px #6b2d5c; paint-order: stroke fill}
+.e23{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; text-align: center; font-size: 13px; font-weight: 700}
+.e24{width: 100%; max-width: 160px}
+.e25{margin: 0 3%; display: flex; flex-wrap: wrap; gap: 8px}
+.e26{flex: 1 1 300px; background: #f8a9c4; color: #4a2340; padding: 48px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px}
+.e27{font-size: 14px}
+.e28{margin: 0; font-family: 'Cherry Bomb One', cursive; font-size: 38px; font-weight: 400; line-height: 1.25}
+.e29{margin: 0; font-size: 17px}
+.e30{background: #ffffff; color: #4a2340; padding: 15px 26px; border-radius: 4px; font-size: 13px; font-weight: 700}
+.e31{flex: 2 1 420px; background: #dcecfd; display: flex}
+.e32{width: 100%}
+.e33{padding: 40px 5%; display: flex; flex-direction: column; gap: 22px}
+.e34{display: flex; justify-content: space-between; align-items: center}
+.e35{margin: 0; font-family: 'Cherry Bomb One', cursive; font-size: 32px; font-weight: 400; color: #f78fb3; -webkit-text-stroke: 5px #6b2d5c; paint-order: stroke fill}
+.e36{color: #b03a6e; font-size: 13px; font-weight: 700; padding: 14px 0}
+.e37{display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: center; font-size: 14px}
+.e38{background: #ffffff; border: 1px solid #eee3e1; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px}
+.e39{color: #b03a6e}
+.e40{width: 100%; max-width: 170px; height: 44px; border: 0; border-radius: 4px; background: #f8a9c4; color: #4a2340; font-weight: 700}
+.e41{background: #d5f2e9; padding: 24px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; font-size: 13px}
+.e42{background: #e5d6fa; color: #4a2340; padding: 40px 5% 24px; display: flex; flex-direction: column; gap: 28px; font-size: 13px; line-height: 2}
+.e43{display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px}
+.e44{font-family: 'Cherry Bomb One', cursive; font-size: 28px}
+.e45{display: flex; flex-direction: column; gap: 8px}
+.e46{display: flex; flex-wrap: wrap}
+.e47{flex: 1 1 140px; min-width: 0; height: 44px; border: 0; padding: 0 12px; box-sizing: border-box}
+.e48{height: 44px; border: 0; padding: 0 16px; background: #f8a9c4; color: #4a2340; font-weight: 700}
+.cute{font-family:'Cherry Bomb One','Comic Sans MS',cursive;font-weight:400;color:#f78fb3;-webkit-text-stroke:5px #6b2d5c;paint-order:stroke fill;line-height:1.3}
+.centro{text-align:center;font-size:40px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.tarjeta{background:#fff;border:2px solid #fcdbe7;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tarjeta:hover{border-color:#f48fb1;transform:translateY(-4px)}
+.tarjeta svg,.tarjeta img{width:100%;height:190px;object-fit:contain}
+.precio{color:#b03a6e;font-weight:700;font-size:20px;margin:0}
+.boton{display:inline-block;border:0;border-radius:30px;background:#f8a9c4;color:#4a2340;font:700 15px 'DM Sans',sans-serif;padding:13px 26px;cursor:pointer}
+.volver{display:inline-block;padding:12px 0;font-weight:700}
+.detalle{display:flex;flex-wrap:wrap;gap:32px}
+.foto{flex:1 1 320px;background:#fff0f5;border-radius:28px;padding:32px}
+.foto svg,.foto img{width:100%;height:380px;object-fit:contain}
+.info{flex:1 1 320px;line-height:1.8}
+.info h1{font-size:44px;margin:0 0 8px}
+select{font:inherit;padding:8px 14px;border-radius:12px;margin:0 14px 14px 8px}
+.lista{max-width:520px;margin:auto;background:#fff;border-radius:24px;padding:24px;line-height:2}
+[hidden]{display:none!important}
+#contenido{max-width:1100px;margin:auto;padding:24px 16px 48px;min-height:60vh}
+nav a.activo{color:#b03a6e;border-bottom:2px solid #f48fb1}
+.cats{padding:48px 5%;text-align:center;font-weight:700}
+.cats>div{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;margin-top:24px}
+.cats a{width:200px}
+.lista-home{padding:40px 5%;text-align:center}
+.ico{display:flex;align-items:center;gap:12px}
+.banner{position:relative}
+.flecha{position:absolute;top:42%;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#4a2340;font-size:26px;z-index:1}
+.izq{left:8px}.der{right:8px}
+.tarjeta{position:relative}
+.tarjeta::after{content:"♡";position:absolute;top:10px;right:16px;font-size:24px;color:#b03a6e}
+.lista-home h2{margin-bottom:24px!important}
+.pronto{display:inline-block;background:#e5d6fa;color:#4a2340;border-radius:30px;padding:5px 14px;font-size:13px;font-weight:700}
+.desc{font-size:14px;line-height:1.7;text-align:center}
+.wa{background:#bdeccb;margin:6px 6px 0 0}
+.nube{border-radius:26px;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 18px) calc(100% - 18px) no-repeat,radial-gradient(circle closest-side,#000 97%,#0000) 0 0/22px 22px round;mask:linear-gradient(#000 0 0) center/calc(100% - 18px) calc(100% - 18px) no-repeat,radial-gradient(circle closest-side,#000 97%,#0000) 0 0/22px 22px round}
+.fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #fcdbe7;padding:10px 0;line-height:1.5}
+.cant{display:flex;align-items:center;gap:12px}
+.cant button{width:44px;height:44px;border:0;border-radius:50%;background:#fcdbe7;color:#4a2340;font-size:20px}
+.total{font-size:20px;font-weight:700;text-align:right}
+#pedido{display:flex;flex-direction:column;gap:10px;line-height:1.6}
+#pedido input{display:block;width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:2px solid #fcdbe7;border-radius:12px;font:inherit}
+#oferta{margin-bottom:48px!important}
+.icono{position:relative;width:44px;height:44px;border:0;background:transparent;color:#2a1e22}
+#globo{position:absolute;top:2px;right:2px;min-width:18px;border-radius:9px;background:#b03a6e;color:#fff;font-size:11px;line-height:18px}
+.formulario{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.formulario input:not([type=checkbox]),.formulario textarea,.formulario select{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;margin:0;border:2px solid #fcdbe7;border-radius:12px;font:inherit}
+.chk{display:inline-block;margin-right:14px}
+.lista .boton{margin:4px}
+.marca{display:block;line-height:0}.marca img{height:118px;width:auto}header{background:rgba(255,247,250,.82)!important;padding-top:6px!important;padding-bottom:6px!important}
+@media(max-width:600px){.marca img{height:90px}}
+.tarjeta img{height:320px!important}.foto img{height:560px!important}
+.apagado{opacity:.55;cursor:default}nav .apagado{position:relative}nav .apagado::after{content:"Próximamente";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:10px;font-weight:700;color:#b03a6e;white-space:nowrap}
+.cats .apagado{opacity:.85}
+.imgbanner{display:block;width:100%;height:auto;border-radius:18px}
+#inicio{position:relative;display:block!important;padding:0!important;background:none!important;container-type:inline-size;max-width:900px;margin-left:auto!important;margin-right:auto!important}
+#inicio>div:nth-child(2){width:100%}
+#portada{background:transparent}
+.imgbanner{display:block;width:100%;height:auto;border-radius:0}
+#inicio>div:first-child{position:absolute;left:3.5%;top:50%;transform:translateY(-50%);width:36%;background:rgba(255,255,255,.78);padding:2.2cqw;border-radius:2.4cqw;box-sizing:border-box;gap:1.4cqw!important}
+#inicio h1{font-size:clamp(14px,3.6cqw,52px)!important;line-height:1.15!important}
+#inicio p{font-size:clamp(8px,1.45cqw,17px)!important;line-height:1.35!important}
+#inicio span{font-size:clamp(8px,1.2cqw,14px)!important}
+#inicio a{padding:1.3cqw 2.4cqw!important;font-size:clamp(8px,1.15cqw,13px)!important;border-radius:.6cqw!important}
+.flecha{display:none!important}
+#portada .banner + section{margin-top:24px!important}
+#inicio h1{-webkit-text-stroke-width:max(2.5px,.55cqw)!important;-webkit-text-stroke-color:#6b2d5c!important;color:#f78fb3!important}
+@media(max-width:600px){header{padding:4px 12px!important;gap:0!important;justify-content:space-between!important}.marca img{height:58px!important}header>nav{order:3;width:100%;justify-content:space-between;gap:2px!important}header>nav a{padding:10px 4px!important;font-size:12px!important}header>nav .apagado::after{font-size:9px;bottom:-2px}}
+a.ico{color:inherit;text-decoration:none}a.ico:hover{opacity:.8}
+@keyframes sonar{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}40%{transform:rotate(-10deg)}50%{transform:rotate(6deg)}}
+#campana.nueva svg{animation:sonar 1.6s ease-in-out infinite;transform-origin:50% 8%;color:#b03a6e}
+@media(prefers-reduced-motion:reduce){#campana.nueva svg{animation:none}}
+.resenas{margin-top:18px;border-top:1px solid #fcdbe7;padding-top:8px}
+</style>
+</head>
+<body>
+
+<div class="e1">
+
+<header class="e3">
+<a href="#inicio" class="marca" aria-label="Mileón, inicio"><img src="logo-web.png" alt="Mileón - Compra, viste, brilla" width="900" height="600"></a>
+<nav class="e7"><a href="#inicio" class="e9">INICIO</a><a href="#perfumes" class="e9">PERFUMES</a><a href="#pijamas" class="e9">PIJAMAS</a><a href="#carrito" class="e9">CARRITO (<span id="cuenta">0</span>)</a></nav>
+<div class="e10">
+
+<button id="instalar" class="boton" hidden>Instalar app</button><button id="campana" class="icono" aria-label="Notificaciones" onclick="location.hash='avisos'" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span id="globo" hidden></span></button><button onclick="location.hash='cuenta'" aria-label="Mi cuenta" class="e11"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button>
+<button aria-label="Carrito" onclick="location.hash='carrito'" class="e11"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg></button>
+</div>
+</header>
+<div id="portada"><div class="banner"><button class="flecha izq" aria-label="Anterior">‹</button><button class="flecha der" aria-label="Siguiente">›</button><section id="inicio" class="e12">
+<div class="e13">
+<span class="e14">NUEVO</span>
+<h1 class="e15">Huele rico.<br>Duerme bonito.</h1>
+<p class="e16">Perfumes y pijamas<br>para consentirte cada día.</p>
+<a href="#pijamas" class="e17">COMPRAR AHORA</a>
+</div>
+<div class="e18">
+<img src="fotos/banner.jpg" alt="Pijama más perfume: comodidad y dulzura en un solo combo" width="1600" height="900" class="imgbanner">
+</div>
+</section></div><section class="e20">
+<div class="ico"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M5 19C5 9 11 5 20 4c0 10-5 15-15 15zm0 0l8-8"/></svg><span><b>Perfumes</b><br>Aromas dulces que duran todo el día. Próximamente</span></div>
+<a class="ico" href="#calificar"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z"/></svg><span><b>Calidad</b><br>10 de 10. Califica tus compras</span></a>
+<a class="ico" href="#pijamas"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M12 20S3 15 3 8a5 5 0 019-2 5 5 0 019 2c0 7-9 12-9 12z"/></svg><span><b>Pijamas</b><br>Suaves, cómodas y con estampados únicos</span></a>
+<a class="ico" href="#pijamas"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M4 10h16v11H4zm-1-4h18v4H3zm9 0v15"/></svg><span><b>Para regalo</b><br>Pijamas lindas para sorprender. Toca y míralas</span></a>
+</section><section id="categorias" class="cats"><h2 class="e22">Compra por categoría</h2><div><a href="#perfumes"><svg aria-hidden="true" viewBox="0 0 120 120" style="width:100%;max-width:220px"><defs><clipPath id="onda1"><path d="M12.5 12.5a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875z"/></clipPath></defs><image href="fotos/cat-perfumes.jpg" x="8" y="8" width="104" height="104" preserveAspectRatio="xMidYMid slice" clip-path="url(#onda1)"/></svg><br>PERFUMES<br><span class="pronto">Próximamente</span></a><a href="#pijamas"><svg aria-hidden="true" viewBox="0 0 120 120" style="width:100%;max-width:220px"><defs><clipPath id="onda2"><path d="M12.5 12.5a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 11.875 0a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 0 11.875a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 -11.875 0a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875a8 8 0 0 1 0 -11.875z"/></clipPath></defs><image href="fotos/cat-pijamas.jpg" x="8" y="8" width="104" height="104" preserveAspectRatio="xMidYMid slice" clip-path="url(#onda2)"/></svg><br>PIJAMAS</a></div></section><section id="oferta" class="e25">
+<div class="e26 nube">
+<span class="e27">OFERTAS DEL DÍA</span>
+<h2 class="e28">Próximamente</h2>
+<p class="e29">Muy pronto tendremos ofertas para ti.</p>
+</div>
+
+</section><section class="e41">
+<div class="ico"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M5 19C5 9 11 5 20 4c0 10-5 15-15 15zm0 0l8-8"/></svg><span><b>ENVÍO GRATIS</b><br>Gratis dentro de Babahoyo. Fuera de la ciudad, el valor lo cobra la empresa de entrega según el destino</span></div>
+<a class="ico" href="#devoluciones"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z"/></svg><span><b>DEVOLUCIONES</b><br>¿Producto con defecto? Toca aquí y cuéntanos</span></a>
+<div class="ico"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M12 20S3 15 3 8a5 5 0 019-2 5 5 0 019 2c0 7-9 12-9 12z"/></svg><span><b>PAGO SEGURO</b><br>Al pagar, tu carrito llega a nuestro WhatsApp y confirmamos contigo</span></div>
+<div class="ico"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b03a6e" stroke-width="1.4" style="flex:none"><path d="M4 10h16v11H4zm-1-4h18v4H3zm9 0v15"/></svg><span><b>ATENCIÓN</b><br>10 de 10: respondemos rápido por WhatsApp</span></div>
+</section></div>
+<main id="contenido" hidden></main>
+<footer id="pie" class="e42">
+<div class="e43">
+<div><span class="e44">Mileón</span><br><em>Compra · Viste · Brilla</em><br>Perfumes y pijamas.<br>Facebook · Instagram · TikTok</div>
+<div><b>ENLACES</b><br>Inicio<br>Perfumes<br>Pijamas<br>Carrito</div>
+<div><b>ATENCIÓN AL CLIENTE</b><br>Rastrea tu pedido<br>Envíos<br><a href="#devoluciones">Devoluciones</a><br>Términos y condiciones<br>Privacidad<br>Preguntas frecuentes</div>
+<div class="e45"><b>CUPONES</b><label for="correo">Deja tu correo y solicita tus cupones.</label>
+<form id="cupones" class="e46"><input id="correo" type="email" required placeholder="Tu correo" class="e47"><button class="e48">SOLICITAR</button></form></div>
+</div>
+<span>© 2026 Mileón. Todos los derechos reservados.</span>
+</footer>
+
+</div>
+
+<script>
+// ===== CAMBIA AQUÍ =====
+const WHATSAPP = "0968831249";              // número que recibe los pedidos, ej: "0991234567"
+const CUPONES_WHATSAPP = "";      // número de tu hermana: recibe las solicitudes de cupones
+const PERFUMES_EN_VENTA = false;  // pon true cuando empieces a vender perfumes
+// =======================
+
+function enlaceWhatsApp(mensaje, destino = WHATSAPP) {
+  let numero = destino.replace(/\D/g, "");
+  if (numero.startsWith("0")) numero = "593" + numero.slice(1);
+  return "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+}
+function enviar(mensaje, destino = WHATSAPP) {
+  if (!destino) { alert("Falta poner el número de WhatsApp en la página."); return; }
+  const url = enlaceWhatsApp(mensaje, destino);
+  let w = null; try { w = window.open(url, "_blank"); } catch (e) {}
+  if (!w) location.href = url;   // si el navegador bloquea la ventana nueva, abre WhatsApp en la misma pestaña
+}
+function marcarComprados() {
+  if (!WHATSAPP) return;
+  try { const antes = JSON.parse(localStorage.getItem("comprados")) || [];
+    localStorage.setItem("comprados", JSON.stringify([...new Set([...antes, ...carrito.map(l => l.id)])])); } catch (e) {}
+}
+const ENCABEZADO_PEDIDO = ["𝐏𝐄𝐃𝐈𝐃𝐎 𝐌𝐋 𝐌𝐈𝐋𝐄𝐎𝐍", "୨୧ㆍ⏔ㆍ⏔ㆍ⏔ㆍ⏔ㆍ⏔ㆍ⏔ㆍ⏔ㆍ୨୧", "", "⋮ ⌗ ┆🎐⃝ᨦ▹¡𝐇𝐨𝐥𝐚! 😊 𝐌𝐞 𝐠𝐮𝐬𝐭𝐚𝐫𝐢́𝐚 𝐫𝐞𝐚𝐥𝐢𝐳𝐚𝐫 𝐞𝐥 𝐩𝐞𝐝𝐢𝐝𝐨 𝐝𝐞 𝐥𝐨𝐬 𝐩𝐫𝐨𝐝𝐮𝐜𝐭𝐨𝐬 𝐪𝐮𝐞 𝐡𝐞 𝐬𝐞𝐥𝐞𝐜𝐜𝐢𝐨𝐧𝐚𝐝𝐨. 𝐐𝐮𝐢𝐬𝐢𝐞𝐫𝐚 𝐜𝐨𝐧𝐨𝐜𝐞𝐫 𝐞𝐥 𝐭𝐨𝐭𝐚𝐥 𝐝𝐞 𝐦𝐢 𝐜𝐨𝐦𝐩𝐫𝐚 𝐲 𝐥𝐨𝐬 𝐝𝐞𝐭𝐚𝐥𝐥𝐞𝐬 𝐝𝐞𝐥 𝐞𝐧𝐯𝐢́𝐨. ¡𝐌𝐮𝐜𝐡𝐚𝐬 𝐠𝐫𝐚𝐜𝐢𝐚𝐬! 💗", ""];
+const agotado = p => p.categoria === "perfumes" && !PERFUMES_EN_VENTA;
+
+// AQUÍ CAMBIAS TUS PRODUCTOS.
+// Para usar tu foto: guárdala en esta carpeta y escribe su nombre en "foto", ej: foto: "perfume1.jpg"
+// PARA AÑADIR MÁS: copia un producto completo, desde { hasta }, pégalo debajo y pon una coma entre uno y otro.
+// "id" no se puede repetir. "categoria" es "perfumes" o "pijamas". "precio" ejemplo: "12.50"
+const PRODUCTOS = [
+  { id: "fucsia", categoria: "pijamas", nombre: "Pijama Fucsia Moño", precio: "5.50", color: "#c9b3f5", foto: "fotos/fucsia.jpg", tallas: ["S", "M"],
+    descripcion: "Top fucsia con moño negro y short rosado estampado de cafés, zapatillas y flores.", detalles: ["Color: Fucsia y rosado", "Tallas: S, M"] },
+  { id: "rayas", categoria: "pijamas", nombre: "Pijama Gatitos y Tazas", precio: "5.50", color: "#c9b3f5", foto: "fotos/rayas.jpg", tallas: ["S", "M"],
+    descripcion: "Top crema con moño rojo y short de rayas rojas y negras con gatitos, tazas y corazones.", detalles: ["Color: Crema y rojo", "Tallas: S, M"] },
+  { id: "amarilla", categoria: "pijamas", nombre: "Pijama Amarilla", precio: "5.50", color: "#c9b3f5", foto: "fotos/amarilla.jpg", tallas: ["S", "M"],
+    descripcion: "Top amarillo con moño rojo y short amarillo estampado de tazas rojas y huevitos.", detalles: ["Color: Amarillo y rojo", "Tallas: S, M"] },
+  { id: "gato", categoria: "pijamas", nombre: "Pijama Gato Gruñón", precio: "5.50", color: "#c9b3f5", foto: "fotos/gato.jpg", tallas: ["S", "M"],
+    descripcion: "Top lila con gato grande y short de rayas lila y rosa con gatitos y corazones.", detalles: ["Color: Lila y rosado", "Tallas: S, M"] },
+  { id: "verano", categoria: "pijamas", nombre: "Pijama Verano", precio: "5.50", color: "#c9b3f5", foto: "fotos/verano.jpg", tallas: ["S", "M"],
+    descripcion: "Top rosado con moño celeste y short estampado de scooters, palmeras y limones.", detalles: ["Color: Rosado y multicolor", "Tallas: S, M"] },
+  { id: "love", categoria: "pijamas", nombre: "Pijama Love", precio: "5.50", color: "#c9b3f5", foto: "fotos/love.jpg", tallas: ["S", "M"],
+    descripcion: "Top rojo con moño celeste y short rosado estampado con corazones, cámaras y la palabra LOVE.", detalles: ["Color: Rojo y rosado", "Tallas: S, M"] },
+  { id: "vaquita", categoria: "pijamas", nombre: "Pijama Vaquita", precio: "5.50", color: "#c9b3f5", foto: "fotos/vaquita.jpg", tallas: ["S", "M"],
+    descripcion: "Top rosado con vaquita y short rosado de cuadros con flores y moños amarillos.", detalles: ["Color: Rosado", "Tallas: S, M"] },
+  { id: "aguacate", categoria: "pijamas", nombre: "Pijama Aguacates", precio: "5.50", color: "#c9b3f5", foto: "fotos/aguacate.jpg", tallas: ["S", "M"],
+    descripcion: "Top rosado con moño verde y short rosado estampado de aguacates y florecitas.", detalles: ["Color: Rosado y verde", "Tallas: S, M"] },
+  { id: "perrito", categoria: "pijamas", nombre: "Pijama Perrito", precio: "5.50", color: "#c9b3f5", foto: "fotos/perrito.jpg", tallas: ["S", "M"],
+    descripcion: "Top rosado con perrito grande y short celeste estampado de perritos y flores.", detalles: ["Color: Rosado y celeste", "Tallas: S, M"] },
+  { id: "osos", categoria: "pijamas", nombre: "Pijama Ositos y Cerezas", precio: "5.50", color: "#c9b3f5", foto: "fotos/osos.jpg", tallas: ["S", "M"],
+    descripcion: "Top beige con moño rosado y short de cuadros rosados con ositos, cerezas y corazones.", detalles: ["Color: Beige y rosado", "Tallas: S, M"] },
+  { id: "helados", categoria: "pijamas", nombre: "Pijama Helados", precio: "5.50", color: "#c9b3f5", foto: "fotos/helados.jpg", tallas: ["S", "M"],
+    descripcion: "Top lila con moño rosado y short rosado estampado de helados, donas y fresas.", detalles: ["Color: Lila y rosado", "Tallas: S, M"] },
+  { id: "menta", categoria: "pijamas", nombre: "Pijama Menta", precio: "5.50", color: "#c9b3f5", foto: "fotos/menta.jpg", tallas: ["S", "M"],
+    descripcion: "Top verde menta con moño rosado y short rosado estampado de ositos y fresas.", detalles: ["Color: Menta y rosado", "Tallas: S, M"] }
+];
+
+let carrito = [];   // cada línea: { id, talla, cantidad }
+try { carrito = JSON.parse(localStorage.getItem("carrito")) || []; } catch (e) {}
+const limpiar = () => carrito = carrito.filter(l => PRODUCTOS.some(p => p.id === l.id));
+const datos = { nombre: "", telefono: "", direccion: "", ciudad: "", nota: "" };
+const producto = id => PRODUCTOS.find(x => x.id === id);
+const dinero = n => isNaN(n) ? "por confirmar" : "$" + n.toFixed(2);
+const valor = p => parseFloat(String(p.precio).replace(",", "."));
+const etiqueta = p => isNaN(valor(p)) ? "Precio por confirmar" : dinero(valor(p));
+const total = () => carrito.reduce((t, l) => t + valor(producto(l.id)) * l.cantidad, 0);
+const unidades = () => carrito.reduce((t, l) => t + l.cantidad, 0);
+function guardar() {
+  document.getElementById("cuenta").textContent = unidades();
+  try { localStorage.setItem("carrito", JSON.stringify(carrito)); } catch (e) {}
+}
+
+function pintarCarrito() {
+  if (!carrito.length) {
+    contenido.innerHTML = `<h1 class="cute centro">Tu carrito</h1><div class="lista"><p>Todavía no has añadido productos.</p><a class="boton" href="#pijamas">Ver pijamas</a></div>`;
+    return;
+  }
+  const filas = carrito.map((l, i) => {
+    const p = producto(l.id);
+    return `<div class="fila"><span><strong>${p.nombre}</strong><br>${l.talla ? "Talla " + l.talla + " · " : ""}Precio: ${dinero(valor(p))}</span>
+      <span class="cant"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar uno">−</button><b>${l.cantidad}</b><button type="button" data-i="${i}" data-d="1" aria-label="Añadir uno">+</button></span>
+      <b>${dinero(valor(p) * l.cantidad)}</b></div>`;
+  }).join("");
+  const campo = (id, texto, extra) => `<label>${texto}<input name="${id}" ${extra}></label>`;
+  contenido.innerHTML = `<h1 class="cute centro">Tu carrito</h1><div class="lista">${filas}
+    <p class="total">Productos: ${unidades()} · Total: ${dinero(total())}</p>
+    <form id="pedido">
+      <h2>Datos para la entrega</h2>
+      ${campo("nombre", "Nombre y apellido", 'required autocomplete="name"')}
+      ${campo("telefono", "Teléfono", 'required type="tel" autocomplete="tel"')}
+      ${campo("direccion", "Dirección", 'required autocomplete="street-address"')}
+      ${campo("ciudad", "Ciudad", "required")}
+      ${campo("nota", "Referencia o nota (opcional)", "")}
+      <button class="boton wa">Enviar carrito por WhatsApp</button>
+    </form></div>`;
+  contenido.querySelectorAll(".cant button").forEach(b => b.onclick = () => {
+    const l = carrito[b.dataset.i];
+    l.cantidad += Number(b.dataset.d);
+    if (l.cantidad < 1) carrito.splice(b.dataset.i, 1);
+    guardar(); pintarCarrito();
+  });
+  const form = document.getElementById("pedido");
+  Object.keys(datos).forEach(k => { form.elements[k].value = datos[k]; form.elements[k].oninput = e => datos[k] = e.target.value; });
+  form.onsubmit = e => {
+    e.preventDefault();
+    marcarComprados();
+    const lineas = carrito.map(l => {
+      const p = producto(l.id);
+      return "- " + l.cantidad + " x " + p.nombre + (l.talla ? " (talla " + l.talla + ")" : "") + ": " + dinero(valor(p) * l.cantidad);
+    });
+    const textoPedido = ([...ENCABEZADO_PEDIDO, "Mi pedido:", ...lineas, "",
+      "Total de productos: " + unidades(), "Total a pagar: " + dinero(total()), "",
+      "Nombre: " + datos.nombre, "Teléfono: " + datos.telefono, "Dirección: " + datos.direccion, "Ciudad: " + datos.ciudad,
+      ...(datos.nota ? ["Nota: " + datos.nota] : [])].join("\n"));
+    enviar(textoPedido);
+    let ayuda = document.getElementById("ayuda-wa");
+    if (!ayuda) { ayuda = document.createElement("div"); ayuda.id = "ayuda-wa"; ayuda.className = "lista"; e.target.append(ayuda); }
+    ayuda.textContent = "";
+    const t = document.createElement("p"); t.textContent = "¿No se abrió WhatsApp? Usa una de estas opciones:";
+    const a = document.createElement("a"); a.className = "boton wa"; a.textContent = "Abrir WhatsApp"; a.href = enlaceWhatsApp(textoPedido); a.target = "_blank"; a.rel = "noopener";
+    const c = document.createElement("button"); c.type = "button"; c.className = "boton"; c.textContent = "Copiar el pedido";
+    c.onclick = async () => { try { await navigator.clipboard.writeText(textoPedido); c.textContent = "¡Copiado! Pégalo en WhatsApp"; } catch (x) { c.textContent = "No se pudo copiar"; } };
+    ayuda.append(t, a, document.createElement("br"), c);
+  };
+}
+
+const contenido = document.getElementById("contenido");
+const TITULOS = { perfumes: "Perfumes", pijamas: "Pijamas" };
+
+function imagen(p) {
+  if (p.foto) return `<img src="${p.foto}" alt="${p.nombre}">`;
+  const dibujo = p.categoria === "perfumes"
+    ? `<rect x="42" y="18" width="36" height="22" rx="5" fill="#8f6fb0"/><rect x="50" y="38" width="20" height="12" fill="#e8c9a0"/><rect x="25" y="48" width="70" height="62" rx="18" fill="${p.color}"/><rect x="39" y="68" width="42" height="22" rx="6" fill="#fff"/>`
+    : `<path d="M40 14L18 26 8 56l17 6 7-18v24h56V44l7 18 17-6-10-30-22-12q-20 18-40 0z" fill="${p.color}"/><path d="M34 71h52l6 45H67l-7-28-7 28H28z" fill="${p.color}"/><g fill="#fff"><circle cx="60" cy="36" r="3"/><circle cx="60" cy="50" r="3"/><circle cx="60" cy="62" r="3"/></g>`;
+  return `<svg viewBox="0 0 120 125" role="img" aria-label="${p.nombre}">${dibujo}</svg>`;
+}
+
+const tarjetas = lista => !lista.length ? '<p class="centro" style="font-size:18px">Pronto habrá productos ♡</p>' : `<div class="rejilla">${lista.map(p => `
+  <a class="tarjeta" href="#producto-${p.id}">
+    ${imagen(p)}<strong>${p.nombre}</strong><span class="precio">${etiqueta(p)}</span><span class="desc">${p.descripcion}<br>${p.detalles.join("<br>")}</span>${agotado(p) ? '<span class="pronto">Próximamente</span>' : '<span class="boton">Ver detalles</span>'}
+  </a>`).join("")}</div>`;
+
+function mostrar() {
+  let ruta = location.hash.slice(1) || "inicio";
+  if (!PERFUMES_EN_VENTA && (ruta === "perfumes" || ruta.startsWith("producto-") && producto(ruta.slice(9))?.categoria === "perfumes")) { history.replaceState(null, "", "#inicio"); ruta = "inicio"; }
+  const p = PRODUCTOS.find(x => "producto-" + x.id === ruta);
+
+  if (p) {
+    const opciones = p.tallas || ["S", "M", "L", "XL"];
+    const tallas = p.categoria === "pijamas" && opciones.length
+      ? `<label>Talla <select id="talla">${opciones.map(t => "<option>" + t + "</option>").join("")}</select></label>` : "";
+    contenido.innerHTML = `
+      <a class="volver" href="#${p.categoria}">← Volver a ${TITULOS[p.categoria]}</a>
+      <section class="detalle">
+        <div class="foto">${imagen(p)}</div>
+        <div class="info">
+          <h1 class="cute">${p.nombre}</h1>
+          <p class="precio">${etiqueta(p)}</p>
+          <p>${p.descripcion}</p>
+          <ul>${p.detalles.map(d => `<li>${d}</li>`).join("")}</ul>
+          ${tallas}
+          ${agotado(p) ? '<span class="pronto">Próximamente</span>' : '<button class="boton" id="agregar">Añadir al carrito</button>'}
+          <p id="mensaje" role="status"></p>
+        </div>
+      </section>`;
+    const agregar = document.getElementById("agregar");
+    if (agregar) agregar.onclick = () => {
+      const talla = document.getElementById("talla")?.value || "";
+      const linea = carrito.find(l => l.id === p.id && l.talla === talla);
+      if (linea) linea.cantidad++; else carrito.push({ id: p.id, talla, cantidad: 1 });
+      guardar();
+      document.getElementById("mensaje").innerHTML = '¡Añadido! <a href="#carrito"><b>Ver mi carrito →</b></a>';
+    };
+  } else if (TITULOS[ruta]) {
+    contenido.innerHTML = `<h1 class="cute centro">${TITULOS[ruta]}</h1>` + tarjetas(PRODUCTOS.filter(x => x.categoria === ruta));
+  } else if (ruta === "carrito") {
+    pintarCarrito();
+  }
+  if (p && window.pintarResenas) pintarResenas(p);
+  const extra = window.VISTAS && VISTAS[ruta];
+  if (extra) extra();
+  const enInicio = !p && !extra && !TITULOS[ruta] && ruta !== "carrito";
+  portada.hidden = !enInicio;
+  contenido.hidden = enInicio;
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("activo", a.getAttribute("href") === "#" + (p ? p.categoria : ruta)));
+  window.scrollTo(0, 0);
+}
+const portada = document.getElementById("portada");
+// Perfumes: mientras no se vendan, los enlaces no llevan a ninguna parte
+if (!PERFUMES_EN_VENTA) document.querySelectorAll('a[href="#perfumes"]').forEach(a => {
+  a.classList.add("apagado"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.title = "Próximamente";
+});
+
+const frases = [["Huele rico.<br>Duerme bonito.", "#pijamas"], ["Pijamas suaves.<br>Noches felices.", "#pijamas"]];
+let actual = 0;
+document.querySelectorAll(".flecha").forEach(b => b.onclick = () => {
+  actual = 1 - actual;
+  document.querySelector(".banner h1").innerHTML = frases[actual][0];
+  document.querySelector(".banner section a").setAttribute("href", frases[actual][1]);
+});
+guardar();
+document.getElementById("cupones").onsubmit = e => {
+  e.preventDefault();
+  enviar("Hola, muy buenas. Solicito cupones. Mi correo es: " + document.getElementById("correo").value, CUPONES_WHATSAPP);
+};
+window.addEventListener("hashchange", mostrar);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

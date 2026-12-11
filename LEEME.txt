@@ -1,0 +1,36 @@
+PASOS PARA PONER TU TIENDA EN INTERNET
+
+A) BASE DE DATOS (cuentas y productos)
+1. Crea una cuenta en https://supabase.com y un proyecto nuevo.
+2. Menú SQL Editor: pega todo "base-de-datos.sql" y pulsa Run.
+3. En Authentication, en las opciones del acceso por Email, desactiva "Confirm email".
+   (El correo gratuito de Supabase no envía mensajes a tus clientas.)
+4. Copia la URL del proyecto y la clave pública (publishable / anon) y pégalas en config.js.
+   NUNCA pongas la clave secret / service_role.
+
+B) NÚMERO DE WHATSAPP
+En index.html busca: const WHATSAPP = "";  y escribe tu número entre las comillas.
+
+C) GITHUB
+1. Crea un repositorio público y sube TODOS los archivos de esta carpeta (no el ZIP).
+2. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+3. Espera unos minutos y abre el enlace que aparece.
+
+D) TU CUENTA DE ADMINISTRADORA
+1. En tu página toca el muñequito y crea tu cuenta.
+2. En SQL Editor ejecuta (con tu correo):
+   insert into public.administradores select id from auth.users where email = 'TU_CORREO';
+3. Vuelve a cargar la página: en el muñequito saldrá "Panel de administradora".
+
+E) INSTALAR EN EL CELULAR
+Android (Chrome): botón "Instalar app", o menú de 3 puntos > Instalar app / Añadir a pantalla de inicio.
+iPhone (Safari): botón Compartir > Añadir a pantalla de inicio.
+
+NOTA: en el plan gratuito, Supabase pausa el proyecto tras 7 días con muy poca actividad.
+Se reactiva desde su panel con "Resume project".
+
+NOVEDADES: CAMPANITA Y CALIFICACIONES
+- Si ya habias ejecutado base-de-datos.sql antes, vuelve a ejecutarlo en Supabase (SQL Editor) o pega solo la parte de AVISOS y CALIFICACIONES. Sin eso, la campanita y las calificaciones no funcionan.
+- Como administradora: en tu Panel hay un formulario "Enviar un aviso a las clientas" (para nuevo catalogo u otras noticias). Los productos nuevos avisan solos.
+- La campanita se mueve solo cuando hay algo nuevo. Los avisos se ven cuando la clienta abre la pagina; no llegan con la app cerrada.
+- Las clientas califican en "Calidad" (necesitan cuenta). Cada clienta califica una vez por producto.
